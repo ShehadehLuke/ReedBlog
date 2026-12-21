@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, EB_Garamond } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import NavBar from "@/components/NavBar";
+import { Suspense } from "react";
 
 const ebGaramond = EB_Garamond({subsets:['latin'],variable:'--font-serif'});
 
@@ -28,7 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full", "antialiased", "font-serif", ebGaramond.variable)}
     >
       <body className="min-h-full flex flex-col">
+        <Suspense fallback={<div className="flex flex-col items-center justify-center h-screen">Loading Navigation...</div>}>
         <NavBar />
+        </Suspense>
         {children}
       </body>
     </html>
