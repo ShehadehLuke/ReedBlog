@@ -34,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <NavBar />
         </Suspense>
         {children}
+        <Analytics />
       </body>
     </html>
   );
