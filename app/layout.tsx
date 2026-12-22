@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import NavBar from "@/components/NavBar";
 import { Suspense } from "react";
+import { Analytics } from "@vercel/analytics/next"
 
 const ebGaramond = EB_Garamond({subsets:['latin'],variable:'--font-serif'});
 
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <Suspense fallback={<div className="flex flex-col items-center justify-center h-screen">Loading Navigation...</div>}>
-        <NavBar />
+          <NavBar />
         </Suspense>
         {children}
       </body>
